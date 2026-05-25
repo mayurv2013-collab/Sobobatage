@@ -1,0 +1,85 @@
+export default function SabobatageGame() { const cards = [ "🧋 Milk Tea", "🍓 Strawberry Boba", "🍵 Matcha Mix", "💣 Sabotage", "✨ Double Points", "🥭 Mango Boba", "🧊 Ice Boost", "🛡️ Block" ];
+
+const randomCard = () => cards[Math.floor(Math.random() * cards.length)];
+
+const [playerCard, setPlayerCard] = React.useState("Tap Draw Card"); const [botCard, setBotCard] = React.useState("Waiting..."); const [playerScore, setPlayerScore] = React.useState(0); const [botScore, setBotScore] = React.useState(0); const [message, setMessage] = React.useState("First to 20 points wins!");
+
+function drawCard() { const p = randomCard(); const b = randomCard();
+
+setPlayerCard(p);
+setBotCard(b);
+
+let pScore = playerScore;
+let bScore = botScore;
+
+if (p === "💣 Sabotage") {
+  bScore = Math.max(0, bScore - 3);
+  setMessage("You sabotaged the bot! -3 points");
+} else if (p === "✨ Double Points") {
+  pScore += 4;
+  setMessage("Double points for you!");
+} else {
+  pScore += 2;
+  setMessage("You gained 2 points!");
+}
+
+if (b === "💣 Sabotage") {
+  pScore = Math.max(0, pScore - 3);
+  setMessage("Bot sabotaged you! -3 points");
+} else if (b === "✨ Double Points") {
+  bScore += 4;
+} else {
+  bScore += 2;
+}
+
+setPlayerScore(pScore);
+setBotScore(bScore);
+
+if (pScore >= 20) {
+  setMessage("🎉 You Win the Boba Battle!");
+}
+
+if (bScore >= 20) {
+  setMessage("🤖 Bot Wins the Boba Battle!");
+}
+
+}
+
+return ( <div className="min-h-screen bg-gradient-to-b from-cyan-200 to-pink-200 flex items-center justify-center p-4"> <div className="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-md text-center"> <h1 className="text-4xl font-extrabold mb-2">🧋 Sabobatage</h1> <p className="text-gray-600 mb-6">The Mobile Boba Card Game</p>
+
+<div className="grid grid-cols-2 gap-4 mb-6">
+      <div className="bg-pink-100 rounded-2xl p-4">
+        <h2 className="font-bold text-lg">You</h2>
+        <p className="text-3xl mt-2">{playerScore}</p>
+      </div>
+
+      <div className="bg-cyan-100 rounded-2xl p-4">
+        <h2 className="font-bold text-lg">Bot</h2>
+        <p className="text-3xl mt-2">{botScore}</p>
+      </div>
+    </div>
+
+    <div className="bg-yellow-100 rounded-2xl p-4 mb-4">
+      <p className="font-bold">Your Card</p>
+      <p className="text-2xl mt-2">{playerCard}</p>
+    </div>
+
+    <div className="bg-purple-100 rounded-2xl p-4 mb-6">
+      <p className="font-bold">Bot Card</p>
+      <p className="text-2xl mt-2">{botCard}</p>
+    </div>
+
+    <button
+      onClick={drawCard}
+      className="w-full bg-black text-white rounded-2xl py-4 text-xl font-bold hover:scale-105 transition"
+    >
+      Draw Card
+    </button>
+
+    <div className="mt-6 bg-gray-100 rounded-2xl p-4 text-sm">
+      {message}
+    </div>
+  </div>
+</div>
+
+); }
